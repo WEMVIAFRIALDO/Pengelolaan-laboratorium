@@ -1,0 +1,255 @@
+/* --- TEMA FULLSCREEN INTERAKTIF (GLASSMORPHISM) --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #0f172a;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-image: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+}
+
+/* --- AREA PDF FULLSCREEN --- */
+.main-content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-container {
+    flex: 1;
+    overflow: auto;
+    /* Memberi ruang di bawah agar dokumen tidak tertutup navigasi melayang */
+    padding: 20px 20px 100px 20px; 
+    display: flex;
+    justify-content: center;
+    /* Ubah ke center agar posisi PDF di desktop tepat di tengah layar */
+    align-items: center; 
+}
+
+/* PEMBARUAN UTAMA: Agar 1 halaman penuh muat di layar */
+canvas {
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    /* Paksa tinggi maksimumnya disesuaikan dengan tinggi layar laptop */
+    max-height: calc(100vh - 120px); 
+    max-width: 100%;
+    /* Gunakan important untuk menimpa ukuran asli dari JavaScript */
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* --- NAVIGASI KAPSUL MELAYANG (BAWAH TENGAH) --- */
+.floating-nav {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 10px 24px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    z-index: 50;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.btn-nav {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid transparent;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-nav:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.page-info {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+.page-info strong {
+    color: #ffffff;
+}
+
+/* --- TOMBOL MELAYANG PROFIL (KANAN BAWAH) --- */
+.fab-profile {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fab-profile:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.6);
+}
+
+/* --- PANEL PROFIL TERSEMBUNYI (SLIDE DARI KANAN) --- */
+.profile-panel {
+    position: fixed;
+    top: 0;
+    right: -420px; 
+    width: 350px;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--glass-border);
+    padding: 40px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    z-index: 200;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+}
+
+.profile-panel.open {
+    right: 0; 
+}
+
+.close-panel-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-panel-btn:hover {
+    color: white;
+    transform: rotate(90deg);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.logo-img {
+    width: 120px; 
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    background-image: var(--bg-main), var(--accent-gradient);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+}
+
+.identity-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.identity-card h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.identity-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+.identity-info strong { color: #e2e8f0; }
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+    margin: 18px 0;
+}
+
+.btn-download {
+    background: var(--accent-gradient);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 50px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+}
+
+/* =============================================
+   RESPONSIF KHUSUS MOBILE (HP)
+   ============================================= */
+@media (max-width: 768px) {
+    .profile-panel { width: 100%; right: -100%; }
+    .floating-nav { bottom: 20px; width: 85%; justify-content: space-between; }
+    .fab-profile { bottom: 100px; right: 20px; width: 55px; height: 55px; }
+
+    /* Pengaturan PDF di Layar HP */
+    .canvas-container {
+        padding: 20px 10px 120px 10px;
+        align-items: flex-start; /* Di HP dimulai dari atas agar bisa digulir ke bawah */
+    }
+
+    canvas {
+        max-height: none; /* Hilangkan batasan tinggi di HP */
+        width: 100% !important; /* Paksa lebar menyesuaikan layar HP agar teks terbaca */
+        height: auto !important;
+    }
+}
